@@ -1,9 +1,5 @@
 PRAGMA foreign_keys = ON;
 
--- Library Management System
--- MVP tables: members, books, borrowings, inventory.
--- Final-version tables: categories, book_copies, reviews, reservations, reading_history.
-
 CREATE TABLE IF NOT EXISTS members (
     member_id       INTEGER PRIMARY KEY,
     full_name       TEXT NOT NULL CHECK (length(trim(full_name)) >= 2),
@@ -30,7 +26,6 @@ CREATE TABLE IF NOT EXISTS books (
     created_at       TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
--- MVP inventory: one row per title, updated by triggers in final version.
 CREATE TABLE IF NOT EXISTS inventory (
     inventory_id       INTEGER PRIMARY KEY,
     book_id            INTEGER NOT NULL UNIQUE REFERENCES books(book_id) ON DELETE CASCADE,
@@ -39,7 +34,6 @@ CREATE TABLE IF NOT EXISTS inventory (
     shelf_location     TEXT
 );
 
--- Final: each physical book is tracked separately.
 CREATE TABLE IF NOT EXISTS book_copies (
     copy_id           INTEGER PRIMARY KEY,
     book_id           INTEGER NOT NULL REFERENCES books(book_id) ON DELETE CASCADE,
@@ -149,7 +143,6 @@ BEGIN
     SELECT RAISE(ABORT, 'A review requires completed reading history');
 END;
 
--- Seed data
 INSERT OR IGNORE INTO categories (category_id, category_name, dewey_code, description)
 VALUES (1, 'Science Fiction', '813.54', 'Speculative fiction');
 
