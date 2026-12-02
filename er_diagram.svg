@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1080" viewBox="0 0 1600 1080">
+  <style>
+    .title{font:700 30px Arial,sans-serif;fill:#132238}.sub{font:16px Arial,sans-serif;fill:#41556f}.h{font:700 18px Arial,sans-serif;fill:#fff}.t{font:14px Arial,sans-serif;fill:#18263a}.note{font:13px Arial,sans-serif;fill:#334b68}.mvp{fill:#e3f2fd;stroke:#1e88e5;stroke-width:2}.final{fill:#f3e5f5;stroke:#8e24aa;stroke-width:2}.line{stroke:#607d8b;stroke-width:2;fill:none}.tag{font:700 12px Arial,sans-serif;fill:#fff}
+  </style>
+  <rect width="1600" height="1080" fill="#fafcff"/>
+  <text x="55" y="55" class="title">Library Management System - ER Diagram</text>
+  <text x="55" y="83" class="sub">Blue = MVP tables • Purple = Final-version tables • PK = primary key • FK = foreign key</text>
+  <rect x="1210" y="35" width="130" height="28" rx="14" fill="#1e88e5"/><text x="1245" y="54" class="tag">MVP</text>
+  <rect x="1360" y="35" width="165" height="28" rx="14" fill="#8e24aa"/><text x="1390" y="54" class="tag">FINAL VERSION</text>
+
+  <!-- relationship lines -->
+  <path class="line" d="M350 250 L430 250"/><text x="375" y="240" class="note">1 : N</text>
+  <path class="line" d="M650 245 L760 245"/><text x="690" y="235" class="note">1 : N</text>
+  <path class="line" d="M350 485 L430 485"/><text x="375" y="475" class="note">1 : N</text>
+  <path class="line" d="M650 490 L760 490"/><text x="690" y="480" class="note">1 : N</text>
+  <path class="line" d="M1030 250 L1120 250"/><text x="1060" y="240" class="note">N : 1</text>
+  <path class="line" d="M1030 495 L1120 495"/><text x="1060" y="485" class="note">N : 1</text>
+  <path class="line" d="M270 620 L270 710"/><text x="280" y="675" class="note">1 : N</text>
+  <path class="line" d="M585 620 L585 710"/><text x="595" y="675" class="note">1 : N</text>
+  <path class="line" d="M900 620 L900 710"/><text x="910" y="675" class="note">1 : N</text>
+
+  <!-- tables -->
+  <g><rect class="mvp" x="80" y="145" width="270" height="180" rx="9"/><rect x="80" y="145" width="270" height="36" rx="9" fill="#1e88e5"/><text x="99" y="169" class="h">MEMBERS [MVP]</text><text x="99" y="205" class="t">PK member_id</text><text x="99" y="229" class="t">full_name</text><text x="99" y="253" class="t">email (unique)</text><text x="99" y="277" class="t">phone, joined_at, status</text></g>
+  <g><rect class="mvp" x="430" y="145" width="290" height="195" rx="9"/><rect x="430" y="145" width="290" height="36" rx="9" fill="#1e88e5"/><text x="450" y="169" class="h">BORROWINGS [MVP]</text><text x="450" y="205" class="t">PK borrowing_id</text><text x="450" y="229" class="t">FK member_id → Members</text><text x="450" y="253" class="t">FK copy_id → BookCopies</text><text x="450" y="277" class="t">borrowed_at, due_date</text><text x="450" y="301" class="t">returned_at</text></g>
+  <g><rect class="final" x="760" y="145" width="270" height="200" rx="9"/><rect x="760" y="145" width="270" height="36" rx="9" fill="#8e24aa"/><text x="780" y="169" class="h">BOOK COPIES [FINAL]</text><text x="780" y="205" class="t">PK copy_id</text><text x="780" y="229" class="t">FK book_id → Books</text><text x="780" y="253" class="t">barcode (unique)</text><text x="780" y="277" class="t">acquired_at, copy_status</text><text x="780" y="301" class="t">condition_note</text></g>
+  <g><rect class="mvp" x="1120" y="145" width="300" height="195" rx="9"/><rect x="1120" y="145" width="300" height="36" rx="9" fill="#1e88e5"/><text x="1140" y="169" class="h">BOOKS [MVP]</text><text x="1140" y="205" class="t">PK book_id</text><text x="1140" y="229" class="t">FK category_id → Categories</text><text x="1140" y="253" class="t">title, authors</text><text x="1140" y="277" class="t">isbn (unique), publication_year</text></g>
+  <g><rect class="mvp" x="80" y="395" width="270" height="165" rx="9"/><rect x="80" y="395" width="270" height="36" rx="9" fill="#1e88e5"/><text x="99" y="419" class="h">INVENTORY [MVP]</text><text x="99" y="455" class="t">PK inventory_id</text><text x="99" y="479" class="t">FK book_id → Books</text><text x="99" y="503" class="t">total_copies</text><text x="99" y="527" class="t">available_copies, shelf_location</text></g>
+  <g><rect class="final" x="430" y="395" width="290" height="170" rx="9"/><rect x="430" y="395" width="290" height="36" rx="9" fill="#8e24aa"/><text x="450" y="419" class="h">REVIEWS [FINAL]</text><text x="450" y="455" class="t">PK review_id</text><text x="450" y="479" class="t">FK member_id → Members</text><text x="450" y="503" class="t">FK book_id → Books</text><text x="450" y="527" class="t">rating (1-5), review_text</text></g>
+  <g><rect class="final" x="760" y="395" width="270" height="190" rx="9"/><rect x="760" y="395" width="270" height="36" rx="9" fill="#8e24aa"/><text x="780" y="419" class="h">RESERVATIONS [FINAL]</text><text x="780" y="455" class="t">PK reservation_id</text><text x="780" y="479" class="t">FK member_id → Members</text><text x="780" y="503" class="t">FK book_id → Books</text><text x="780" y="527" class="t">reserved_at, expires_at</text><text x="780" y="551" class="t">reservation_status</text></g>
+  <g><rect class="final" x="1120" y="395" width="300" height="165" rx="9"/><rect x="1120" y="395" width="300" height="36" rx="9" fill="#8e24aa"/><text x="1140" y="419" class="h">CATEGORIES [FINAL]</text><text x="1140" y="455" class="t">PK category_id</text><text x="1140" y="479" class="t">category_name (unique)</text><text x="1140" y="503" class="t">dewey_code, description</text></g>
+  <g><rect class="final" x="135" y="710" width="300" height="165" rx="9"/><rect x="135" y="710" width="300" height="36" rx="9" fill="#8e24aa"/><text x="155" y="734" class="h">READING HISTORY [FINAL]</text><text x="155" y="770" class="t">PK history_id</text><text x="155" y="794" class="t">FK member_id → Members</text><text x="155" y="818" class="t">FK book_id → Books</text><text x="155" y="842" class="t">FK borrowing_id → Borrowings</text></g>
+  <rect x="80" y="935" width="1340" height="88" rx="10" fill="#fff8e1" stroke="#ffb300" stroke-width="2"/>
+  <text x="105" y="968" class="t" font-weight="bold">Contribution note</text><text x="105" y="994" class="note">Leonid Bondarenko: ER design, relationships, PK/FK constraints, MVP/final separation, SQL schema, and CRUD examples.</text>
+</svg>
